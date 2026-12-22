@@ -1,0 +1,656 @@
+{
+  "generated_at_utc": "2026-12-22T12:22:27.207529+00:00",
+  "author": "K N Nivedh Bhat",
+  "index_range": [
+    -100,
+    100
+  ],
+  "method": "RSS headlines (Google News) -> exact + near-duplicate removal -> lexicon/rule sentiment with per-headline rationale (optional LLM scoring via environment variables) -> mean score scaled to a -100..+100 index per exchange. This is a news-sentiment signal, not investment advice.",
+  "exchanges": [
+    {
+      "name": "Hang Seng (Hong Kong)",
+      "code": "HSI",
+      "index": 18.6,
+      "label": "Bullish",
+      "headlines": 25,
+      "positive": 13,
+      "negative": 5,
+      "neutral": 7,
+      "themes": {
+        "Technology / AI": 7,
+        "Currencies / commodities": 2,
+        "Central bank / rates": 1,
+        "Policy / stimulus": 1
+      },
+      "used_fallback_data": false,
+      "scored_headlines": [
+        {
+          "title": "Hong Kong stocks jump 3%, China shares edge higher as tech stocks rally",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNX2w1cE9jN3p0UkVOY3F5a1ctRF95Zm40aTFNOTE4RnkyV2JvZktnMmtGdkZjQUU1TTl4TGViSERsWmNlSk9vdkhmMmgtQ3IyMGtpeUNCSUsydExiWmltbUV2OUN5WUl5NGExSXcxd3RvVVRXLTVUWHhuTkZtQmNKcWYybjhIRXRENmNZanpYcmVaNXJMTnlOZDk5Q29oSENxcE9mX3FSOXQ5eUhOUjhKY0VKYmJSOXV6WlZOVXZKZ0c3cXBDZWpsX3NRdkFvekNGRkJHSnlCQlcwYnp5cC1F0gHkAUFVX3lxTFBFQ0pfUDl1SnFZQjNkaEM3UUtnaUdIUUNfRXlqdldLSlhsRnNmaE14RTZMV052UnQ3aFQtMUV0OC1oQ25xdnNzRnVyYVEwT0s3bE5MRHRtV0E1RFJQczc4cWN0U3BMR0tyQUotOVNTQlJUVmNqalJRMlJFWnN5bmNGQ1FyTnQxS0syT2pzOVNGSnRjSXhzLW5sS2dhd0pxazBMRG5KNko0RGI5UG80cDFOT0VfN0xUUmxDRHQ2dnEwTHJzZlNwa25obGtNRjJHX1lTQ1o4bkFfcEFKTlVlaDNnOEV2LQ?oc=5",
+          "published": "Thu, 05 Nov 2026 08:00:00 GMT",
+          "score": 0.9217,
+          "label": "positive",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "jump (+0.90), higher (+0.50), rally (+1.00) -> tanh(+2.40/1.5) = +0.92"
+        },
+        {
+          "title": "Global Market: China, Hong Kong stocks rise as AI rebound boosts investor sentiment",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNWXdmZ1JLZUN1YWFZWVp6SXF1d3FWTXRpSm9fTGdXbTA1T0J5THhvZWRVTGJPRnU2QkxPUGVQNVZzU1pzWTFfRW1HYVB4bVJSRUsxMjR5OW1Ob3hEMThtQXhRR0U0LUdMQUllU1JBeVNxbW84a2p1bThTb2VoUkRkQV9fcDhfbVdBN0kwUUZqSlFYMld2eTZfOEJaUTg4MWNSdmJlV3JXbkJ0Sm0xbGh2eURKVDc5TlNiVHVNN2xyRkFZVXJKUnprS21jSndERDNqYXl4S09NV211VlJsdnJybFV3SDlXeUlzX181d20yVdIB9AFBVV95cUxNdXpLVTBtNDJMOG84X1R2OXMtR2pyaDlEMnhzTEhGT1BGY3VJb3Z3aVFYYmU5QTJKSlRGY2NRYXlNcExIUDdYR0JtMXIzOFFrdG1HeGdrVWNJeGlpWGpaYWY3dDRHU012RS00d3poVnVkM0thSlNMNFh2bEtiYkR2T1Z3N0dabHNVOUtsQWdBZ1BnZUJiODQyY2lNbXp4a0lfV2R6c3ppdGk5dTV4SHJRTmZfWVU4MUNxQUxBYkw3cVFMYXBLS1BoR19tbzB1LTMyT3NvMnZMNE9wbDRDRzZvYU8yekJqZGhmUlpiTzFpR19JbDVV?oc=5",
+          "published": "Wed, 16 Dec 2026 08:00:00 GMT",
+          "score": 0.7616,
+          "label": "positive",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "rise (+0.70), rebound (+0.80) -> tanh(+1.50/1.5) = +0.76"
+        },
+        {
+          "title": "China, Hong Kong stocks rise as AI and chip shares lead gains",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPb2NyeUpKMGdlU1pFbkZXTGJWZENNMWRKNlphaS1VSHY1NU80cnVDMzdsdU9udm5pRG1ROXpxQW1JQ3JvSUtqZmRfYkZFMEVqTDc5MXF2UllXd0ZqMkJubXVDMktPTm03WjI3R1NXd0ZJV3p2ckFsMW9TZmZ4XzhxZHJYR3k0YjRQeXFVbkNPWlpGbEZYenZNWlphRldwRE1KTWpTbGpTUE1zbTJVZDg2dmMxbHVqTFlDVFd3ZkFZOFhUZmNCMWpvMDlwSWYzNXV1Z29F0gHYAUFVX3lxTE41Ym9EZkVXMUdwY3VSOE54VDNHVjVSd3ZJUWhBd1BPbU42b2ROQzZqSVJXLWQyOVQ3M3pUTm9aUmhPVjREWnduWV8tWGtLX3htWXZ0aHI5TkY1MGtETHA3X19DMFY5ZnpKVHdjLUJzMU1qdmFoV2xCamlkRHl4TF85MGRiUmFYc2M2OVpjVV9VSXJTcy14cW5laEpSLTJYejN0NXNlVWdRS21Jc00zbDBMWGg4dVA5TE4wMURWaXF3TVU3aGZFR2lFT0NYb3dZUW9feEgxRGtzRQ?oc=5",
+          "published": "Fri, 27 Nov 2026 08:00:00 GMT",
+          "score": 0.7321,
+          "label": "positive",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "rise (+0.70), gains (+0.70) -> tanh(+1.40/1.5) = +0.73"
+        },
+        {
+          "title": "Hong Kong Stock Market Closing Review: Hang Seng Tech Index Rises 2.5%! AI Application Theme Surges Broadly, Precious Metals Remain Sluggish",
+          "source": "富途牛牛",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNY2dIN3dRMFVtMjEzbElQTDMwWDJTbmpnTFV4UDNRSkNpMG96MFhiVWtjSDBZcVp3VXdlNGFtOXR0b0JSck9XTWd3bUNIZUFUMWdoeW01MTRVMS1yd1l3Z3ZabU9EYmtSXzhiM3hWazNuMWRweW14QlBrdFhWaW5JdmRHS2xNOFhkd1BpcUh5aTA2ZzFkRDdSYUZlTVh5em5YVld3?oc=5",
+          "published": "Mon, 21 Dec 2026 08:49:32 GMT",
+          "score": 0.664,
+          "label": "positive",
+          "themes": [
+            "Technology / AI",
+            "Currencies / commodities"
+          ],
+          "method": "lexicon",
+          "rationale": "rises (+0.70), surges (+1.00), sluggish (-0.50) -> tanh(+1.20/1.5) = +0.66"
+        },
+        {
+          "title": "Michael Burry Urges Hong Kong Stocks as SOXX Surges 76%",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdXhJTEllRmVodzdzeDg4NGtQV0dIbTc0NjA2Q0Z2VHNuaUw0S21hcEpiZlR2WDFEcFNPM2NPUjd1WGVxdkpRQjBROUhpbWVpbndtbVU3Yk1sMXAxMkduMlBWeDRvZVlORmZDNXp4clA4T3dCWDgyVDYzdUtsSkZKT241cDRZX3djS3d6bXNzaGlnbERha0U1d3pqY1Fjd2pUWHZ5OHZYY19ibGFNSm1kMzNFYTM?oc=5",
+          "published": "Mon, 20 Jul 2026 07:00:00 GMT",
+          "score": 0.5828,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "surges (+1.00) -> tanh(+1.00/1.5) = +0.58"
+        },
+        {
+          "title": "robotics stocks show divergent trends; Jingcun Technology (06800) surges 43% on debut",
+          "source": "富途牛牛",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQR1F0ellUd3U2RHQ1Nklndml2czJ1WGJHZjdLMkxlSGVUXzV4M0wyc05hQWVZdE9QUGltamswTHdMdzVHTFJTMXZiS3ZlVGFDSDVKRWhUV3pIbWlQNzRKenREeVl0M1dvV2t1cF96dzhFb2k3aVk1V3NJQW43WmZVRzNpVVlTZUctV2d2YlVNdzZjSzVGaEJ4X2V3?oc=5",
+          "published": "Sat, 19 Dec 2026 03:15:22 GMT",
+          "score": 0.5828,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "surges (+1.00) -> tanh(+1.00/1.5) = +0.58"
+        },
+        {
+          "title": "Hong Kong Stock Market Close (Dec 17) | Hang Seng Index down 0.38%; Physical AI, large language models, and gold stocks outperform; Lenovo Group (00992) leads gains among blue chips",
+          "source": "Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZXk4RU1DLUpvTkw3LW84c3M5V3F5WVdpM0dfOHpGbnNvTDlqcDVha2cwVWxIT1JHMFhFZ2hONWdvLW83dkM1UjhzaFRLS2REODYwN2l1c0F2dDNRUE1zaDFwR0xNcVdTUUFvU1Y0UEdqVHQ2TnZqZzQyVUtPcVFaVmlVaUlVYVcxLUxJQWZteGFPQjhQcmxhOU0yYw?oc=5",
+          "published": "Thu, 17 Dec 2026 09:23:03 GMT",
+          "score": 0.537,
+          "label": "positive",
+          "themes": [
+            "Technology / AI",
+            "Currencies / commodities"
+          ],
+          "method": "lexicon",
+          "rationale": "down (-0.40), outperform (+0.60), gains (+0.70) -> tanh(+0.90/1.5) = +0.54"
+        },
+        {
+          "title": "Hong Kong stocks record slight gain at close, SMIC down 6pc",
+          "source": "The Standard (HK)",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUzlJOGx1OFFNWC1vYmJxOG9ySGJSVjAyWnlwcDNmcmpmT21LdkpBcS15ZTdRRWJkNlhhejNDdzQ4bWFnU1IyRGJCaHhaeDY5cllQbm5Vc2xKTXRRSDlBOEd6VnFvT2t3cHAzdlJSVTBDMk5XWXRzdWVtY0tzNG5rellXQUJBckJSSnhObGZNOFd2WXZqWXlKbWNKNFNPN21WSU16dU5tQk5TMDBDcEdKVC1R?oc=5",
+          "published": "Tue, 22 Dec 2026 08:29:25 GMT",
+          "score": 0.537,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "record (+0.60), gain (+0.70), down (-0.40) -> tanh(+0.90/1.5) = +0.54"
+        },
+        {
+          "title": "Can mainland Chinese, Hong Kong stocks rebound after a bruising third quarter?",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORnJ3LWRkSC1kNHBMcUhDWTVTaVNPYlhYekhrd1J4M3BrakRqOWF6OHNrWWVPSm1ldERuQXgtYTlCNHNhdmdJcUYzb29uYmhULUJKN1RKeFZfbjJIN2thRmFwYkFRaWVoNVFLN2N3NmZiTFZOVXhYTUNIYTBOcDd5X0ZGb2NLY0I4bWpXQTlvcnJVT1JXbWs0MmVwN3RKejFveTJiS2FzTzJndzM2ZS1FeC1fX2kweDVPNVdFcjlJb0V1NWE2Zk5xYnBiejlrNDllSUU4VlRCbHfSAdgBQVVfeXFMTTU3aFZIUk9oNEQ1cUJ1UkprdGswaFpQQjgyektQQS1ZYUY5RG9lVE5qaW5fOVlqalNZNHdrWEFyaUxIX3JCaGhvOTVKUGg5cFVwZEVSSjRjTUhEc2lUSk5rQVB1bnhMYnFXcUYwaGhvOXFXeDJmRHV3bTVWeXRlMHFhUjlZTWkxQXhVd2dWbGNnamZoOWRWTmFNN0NlemlzMG45M1hkZmtNWjRLcHN6Yy1PTlliUFRxTHMwTE1ST3R1UVMxU19QMmYwdE83UEZuczVGTXgtRVBz?oc=5",
+          "published": "Wed, 30 Sep 2026 07:00:00 GMT",
+          "score": 0.4879,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "rebound (+0.80) -> tanh(+0.80/1.5) = +0.49"
+        },
+        {
+          "title": "China, Hong Kong stocks rise as investors assess steady lending rates",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNYnRUS25OOHY4blZaUGpSSWw3Q2lsTTRVblh2S1lLUmJ1WkRQMV9sZlFaOHdIVVBEZ3lvVkFRRmowTVhfZ2NLMmRBN3FLZ1luN3VsNW9NWERBdW5DVDJhYXRGYlZtODFZMFJpWFU5Y04wSnQtc0M5VUZZYWg5NXRPRWtuS1ZLZzdfUzV0YS10ZXdmaXp4ZEhKYW9sNEYyRTlhSU1MNng5WGVYR0JidFdLTFlwVkhlUzZ3bi1QdUVvWUxxQ1VnaGkwTzBOeTNvalZEUDRrR19GUWRvd9IB3wFBVV95cUxNMUQ5aEtIV1J0TEl4Yk0yYzdlNHphWjdoaDFTVzRhU2prNWJoeDJOVENfb08xa2RKMy1FUHVCQ2I1X1RVNS1xZkQySzk1RWxUdkdtQzl3VTV2REJ2YklseHZhRFhETkUxczFFREhFemV3eGJFelVjeUxMdHI3MzZoM2pTYUFraDFWWDBacFhpUzE1eml5Q3B2d3lwa25qbHk3RDZ2ZlVpTWcyMlQ0X3FoMVdFWXBPWm1BeFpVdWZnSjQ0RVpaX1BIUkRWaDB3OThPX0RXS2lvOWxPVlIyQnBr?oc=5",
+          "published": "Mon, 21 Dec 2026 07:11:38 GMT",
+          "score": 0.4355,
+          "label": "positive",
+          "themes": [
+            "Central bank / rates"
+          ],
+          "method": "lexicon",
+          "rationale": "rise (+0.70) -> tanh(+0.70/1.5) = +0.44"
+        },
+        {
+          "title": "Hong Kong Stocks Midday Review | Hang Seng Index rose 0.83% in morning trading; robotics-related stocks led the gains",
+          "source": "Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY3dvQWdlT1pQLVJHZlJQZnF5UGlQei1wREROTlk5dkJkU0xqYWxpbjh5S1dtSWFtTG4xOGNmVEk3ckdkSkdMc2ZhalpPenJvbU5ZOXM1d3l2dEtPLWtDT1JuUnBWTTNUd2gwbVdVSTk1SEU0cGk1ZmJoVjNocW9DQUQ0c2JpX2RWb2xHajVYeGJRaS01V0RjYWpwVGZ5UQ?oc=5",
+          "published": "Fri, 18 Dec 2026 05:18:47 GMT",
+          "score": 0.4355,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "gains (+0.70) -> tanh(+0.70/1.5) = +0.44"
+        },
+        {
+          "title": "Hong Kong stocks rise by midday break",
+          "source": "The Standard (HK)",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZXNZTWZWSFNhSV9relV5QTBWQmF4bENYSFZ6bEJfVl9waEFETENGRnBWVHk3RHZrSWFxM0tycnZCcWFiX29FeGFkVlRKVFVaS3Z0QjNQMXBoQzk4ZVBqWTlwZ2NaVlI4cEVhcVhxZHZ2Ym1MdXRLbEhpTFFHektQTnlKbjlfZ3JBbXFwdzJtMEZ6SndGVWc?oc=5",
+          "published": "Tue, 22 Dec 2026 04:08:19 GMT",
+          "score": 0.4355,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "rise (+0.70) -> tanh(+0.70/1.5) = +0.44"
+        },
+        {
+          "title": "Hong Kong stocks slide to four-month low as stimulus hopes fade",
+          "source": "The Edge Malaysia",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hOU94d0c0eHhyMEN3U2FyRXBoeE1QYVlTME5PM2dwTV80TndJSXpqX19ZOG5ScWszRkhYVzJqSGswZnBzb3E1MzZPMGVfc0hm?oc=5",
+          "published": "Thu, 22 Oct 2026 07:00:00 GMT",
+          "score": 0.3215,
+          "label": "positive",
+          "themes": [
+            "Policy / stimulus"
+          ],
+          "method": "lexicon",
+          "rationale": "stimulus (+0.50) -> tanh(+0.50/1.5) = +0.32"
+        },
+        {
+          "title": "Market sell-off, tax scrutiny and growth: key figures shaping investor sentiment",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRlROQkRmSWJ4d2liRHZrQ3FGUElydC1qdEprcnVSVVpEaVQ0WnA5RDU1aHQ5Mkk3MGRWb1dScmx6SWdwREZhbjA4ZXVSak91elljcnJYZjBqQ3JYZXlsZklPS0lGcm1aSm9zN1VLRXhueXNmeXE1M2dQM1k5M0ZOOEQ2Qk0yNWVJanY4UVJncU4yLW1xTDF6enhkYXdrelBwaUlJVUpRdlhaZmpLRHhZVGxzQkxwQllJWTk3cWxvS3dBQ1lkdndj0gHHAUFVX3lxTE80Sm5lZEtIR2puOVRHQ2lzaDBYeGJDalgtaGJKQXZrOThEaVJNZGdlY0x3MUVmR0w3bFZZNnBEOUxQR0wzUzZzTDlubkEzWUtIbE1IS3Y5alExUXZ2UUhtRVY5VVVnUkpzYl9vQWJnOW9HNk1PcDA2MmZyNDFCX2Y1dmRSR2VaUHlTVGJiUTc3SmRCNnVacUZmY1hUQkRtT2ZrSmlKbUtMZnpJdWhDdUNCeHhOcHBCZHpZTURUT2ZIRGk0M2JKSUU?oc=5",
+          "published": "Fri, 23 Oct 2026 07:00:00 GMT",
+          "score": 0.0666,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "sell (-0.50), growth (+0.60) -> tanh(+0.10/1.5) = +0.07"
+        },
+        {
+          "title": "HSBC to merge Hang Seng’s asset management business with its own",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTlduUlQ2ZWEtN2VkZ19nYWRHNVpfOUFCQ3NCNlpYb3ZZTFNiNjAzS2cxZnhiTm84QXFWOHJPckZEbEVoeFo3b0xuSmJ3ZURjelV6TlJ5V1h5ZFhOYTJubHowN2JkZXZhWWcta0NKVkVzcnVTUDF6WUgtNWZvRnM2a3dTT0JXa3JqWU5yel96VkNMX3FYOG03ZUNTd2RRNTlRQXg5bndXeWZBT25NbjF0WVJLRG5pVE8tOTVtc2pQRDFHSnVzYUIyek1PemFWZDBueGZfdnFyONIB3AFBVV95cUxOdGh4S003RGNCV09MV2s4SFlMWmdhX0l6UUJHcjJIamh6X0Z0bzBjYTkwZXZMM1Y3T0ZELTE3UkJ5MWF1amhRZ2x2OElObzFXT3NkNDMwb00tMmota3EyQ092dkNXYnpmSVFNOVVORHJ1LXI5NnNST1FhMzh0Z0JNalNkQklzdFFlTllpczB5dkozMzQ1TW9HTGM5Y2RqT29EdlNLdmtSVlBOYTkydlFOZEROOVhKdXRyN2lGYTc5cFVlWXU3My1YU25fY2tyeTA5QlZtRkRJYkRFOXlw?oc=5",
+          "published": "Tue, 22 Dec 2026 09:01:49 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Hang Seng Index expected to hit up to 27,000 points by end of 2027: survey",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkpXSlc5R05kaTJWUVg5WDItWE9BTWdBM2tNczFhbDA5ZjRFSTdvTzJncFRUd1d3czlrRzlUN09VZmFKOGhnaEZ2QVVadVFNQjlsSGdQSUpCdmV0Rmp5WmFDb3k4UWFIcVVZVi11dWVwRGQ4UVNhZUtxcW82SFk1LWNrell1b0NCTDFiZV9WRDA0UURra2lxc3VBbHMyMmNXNW5yWmd2bGtKVDR5dDEyY9IBsAFBVV95cUxQTFFjdGE1UV9KSjlBXzdNZGIyYWJlV3ZneldvNDBjbjBsdnV6bHZ3SHg5OU16aWZaSmw5bW1kbTdVM0UxY2tyUHJwWGphREF3RmMtaDNxa2kzRkFtQzlaQ1ZvRWNfdWRXN0tXNkFQQURuOWNRV1dQbEZ5Y1drLVFER1FVaGFrRUxBWE10eXlKX0dPelZzTnh6LTNhTm5VSkNFbHRlaGhmSEd3NHdkWGdOSA?oc=5",
+          "published": "Thu, 17 Dec 2026 00:00:06 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Hong Kong Stocks Lose a Key Backer as Chinese Investors Head for Exit",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeU5nUUh0aU4wcVVpU2czZUJNQzdma2N6cE9zLTdQYko3MlAtZzJFMXNtQ2ZMQmd0SkJhd2FjQlpIbEQweEJRZ0VBb3VOdGdjbUJOQWIyU20tOU9vaTNiYXdaeFZjU1d6bENWNmI1S2tVOUtqb01XeHZXb0pFdFZrZDZ1UElCRUhOSG1XUUF6NUk3ck4xYUgyTkhNNGZDaTFCX0NvNlpoYzFNcVFoX3k0Vi1nNA?oc=5",
+          "published": "Thu, 29 Oct 2026 07:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Hong Kong Stocks Muted at Tuesday's Open",
+          "source": "marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNU1BGeVQ0QXZuS0NGTWwzNU1odzhIeUotWS0zaElKQ2xFVmU4cGRDVHluMmZmSERYSVFTdUFiclhhTGdmT3NBTG1hbXBXeV9WYWd5Y0N2UnhENzVlRVpwMG5idVNveW1jS2p4Z0cxSE1yTEc2Sl9teGQyQ0YzbjlHbjhHcTJzVVNGQnJQS2JYTENBSkVVV1k4MA?oc=5",
+          "published": "Tue, 22 Dec 2026 01:46:17 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Southbound Funds Net Buy HK$1.351 Billion; Tracker Fund of Hong Kong Tops with HK$1.039 Billion in Additions",
+          "source": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE40cmRycEczczlZbTUtX0dYUnVhYzMyZ0pybDBnSmFVN0lUNkZLdUJvY19PYlZ4QUtzU25VM1Y1VDZ2OHNsZmlrbktNWV90c1c1N1k5X0liMFNWYUFOMDZqSDF2ZnFqbTRfNEVXRVdDc3hvR2FQYnc?oc=5",
+          "published": "Mon, 21 Dec 2026 13:35:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Hong Kong stocks slide as turmoil in US equities underscores AI financing jitters",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZDczMlhxTGo0bUxpa2c1SkpmNzRSUjJSUFZpQVZKSjVwSVlWU25TbjFFcVhHNlJjTjJWcTUwbWRNb0tkS3l1a01SS2t0Y0E5bUllalRJSExEVDFha2VEa19jZlQwdEZibFpTWkZVVmg3elNqQzg5VTlRb3J1MjBpT2Q5VUh5M0xOYjJrLTZnYVNsU3hncm1VTGYtMGhKSnBwNXBoLUU1dHB0dmdybzdGZU9UUDhHc1RWalU4dEhfRk13dl9YOFNhTFcySWNnZEhkUnfSAdIBQVVfeXFMTUVVV1U0ZlRuLW5HY2pvMnJYczVWeWpacWFpQjZNbDlhMTVzX1RkU2Z6d1UwNWZtd1NoUENBOWhoRWVkQ3Q0Y2FDZmRCTFJjalZTcktzVlBnbHJHdzZsUGJ2YmF0NGkxbHd4cDZwMVBHbXhxblRIdFJ2dnR1Yk1uMXJxeGlncFRENXZ0RGhDcDZ5Z3ZWWkFyWVdOWVctSG9WNGJuMGtHRFVIaE5zTncxWUpkQjNsYjBaU3ZINlZ3NGNVRUhVdWQwTVJrVTc0WjQtZHpB?oc=5",
+          "published": "Fri, 11 Dec 2026 08:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "China’s tax crackdown could weigh on Hong Kong 2027 stock market: Morgan Stanley",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbG03dlBubEdPSlp0ckhpODhhdVlUWXh6SGR1bFBqcnpGeDVieUJnMEhuLXkyM2xxd3FSZTdqWVVyZjlUUm5yNkg5MHM1bjVNN2J6VEdiX1pqRnJtT1hZWVlNb05obDNGMUJKQkdwdm1GTVdReHZwMWJwX1J6V1FCMUZuN1hpa1R3Y0hyZTMzM1lBc1BvV2lPWmhiUDhZcUxKcGN0WXJlQ0dNQTZUU2JDOS14emxVU0dQOXp4ZDE3dzXSAcABQVVfeXFMTllYWUdGeXB5ZE5DZnp6bG80SWNjZXVLWS00cGVUQlplLVc1MDJEZGFSeWRkVkJnb1B3V3FvbkF6clhLbERua0NJME9BRkQ4eUZYNkxaMWd6R0dGdk13Sl83QnZVTTdvRzNyeVhxcl84YlR5LUpsT2N2SUJycU9qWTBxdDg4cUVybHA1Mm9KWXZNem1VdC1LUmYydUxkZ0I5RkxYOE9nRkZCcEtGRHRSM2wzaTlBUHdBVzRFdjdsZlF4?oc=5",
+          "published": "Tue, 08 Dec 2026 08:00:00 GMT",
+          "score": -0.3215,
+          "label": "negative",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "weigh (-0.50) -> tanh(-0.50/1.5) = -0.32"
+        },
+        {
+          "title": "Hong Kong Stocks End Flat as US AI Chip Curbs Weigh; Shaanxi Micot Pharma Down 4%",
+          "source": "marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSlVhRnlmNUhyX1k5QjZaV3JaaThxSmY2bUtyWUw3bHJ1djJhQ1Z6VV9CNGpiUGhWRDZmQXlvUTJSMFNKcFRsdmRmZEgzd25hcWVRWmgzdmN1dlhNcGQ5NGJFcFVwdUlwaTZYUkxFeGlDdmhWTXpDbjZWZTNkdFZYTFhxOE1La05GbnE2T1BxTnpiODliUW1xRmRnc3UxSzJlUXBlMnYzWEpFeEx2VXgydkFDaXdVYWgybWdVcERWQjFTSmNGSDlKeXczQkM?oc=5",
+          "published": "Tue, 22 Dec 2026 09:04:24 GMT",
+          "score": -0.537,
+          "label": "negative",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "weigh (-0.50), down (-0.40) -> tanh(-0.90/1.5) = -0.54"
+        },
+        {
+          "title": "Mainland China stock sentiment turns bearish again despite state-backed buying",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUy1fMlZ6T2ZuaGZlRXBvZGFrR0xjVzhhQVJIU0ltZGRhQmF5WGw1Vk4tVlVWakM0TDE5T3RxZlhKX2JUUHZoYVdlWE8yVW5NNjdRVnJvQWlmZS1FaS1FZXNObjVfSWlZRUo4UjNHRnZGQXRxMGs1QmhLUUlVM2tUeEFfSkZ3S2E3Z0ZoSVRIaEtwMFE5YlZXSlBnLUZJVTJfV211RjJBYnZpY2JZQkdORUduUjJpcW1ZOXR1czFqa3E4RnB1Sy1qX3VxZHRrMmFG0gHQAUFVX3lxTE1GdHl0dUROd21JN3RhVlA4UU1NNFUyVllYY2dlZlZ5M1JoX1N2V0M5dVpkekJYN2UySV9NMGxrN1NBN1dfQXhJNHAxb3FrVFhkOGpTLV9XNVh0Vl9OVTFfbEcwT2lja0JaT202dDdTTlpWTEtOenZTNXZQaDFaUU1iRktYWGNYRWRmWU8teTVCZ3FLN0NNM2NlN3dnQm5CQTI5ODh1UlZvY2ZpcXF3NTZCbExJTl9BaTNLODY2amc5aW13WEo5NVdGWlVCbnFkcWs?oc=5",
+          "published": "Fri, 13 Nov 2026 08:00:00 GMT",
+          "score": -0.5828,
+          "label": "negative",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "bearish (-1.00) -> tanh(-1.00/1.5) = -0.58"
+        },
+        {
+          "title": "China and Hong Kong Stocks Fall as Gulf Tensions Weigh on Investor Sentiment",
+          "source": "Modern Diplomacy",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZm5UMjA5bEFuR2lPTmtJM1lqLVdNMVlGMEZrRE1LSTNYU1pMU1hJek1xNk04dW0wUnVkZUQzc0xablNQTGVjUkZnenN5eWZHMkExY1FMR2VXSGlad0loQ0xsOUQyLWotdUVhdnBzWERodk9nQnl0clF5S09WeW1PWmVqZWpXaXFuZURPN2lfWXJKSnNJX0l0UWZyOXkxNWlnVVlCbjhqeEpZZjJIVzVpMUNMclVzQQ?oc=5",
+          "published": "Wed, 10 Jun 2026 07:00:00 GMT",
+          "score": -0.6997,
+          "label": "negative",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "fall (-0.80), weigh (-0.50) -> tanh(-1.30/1.5) = -0.70"
+        },
+        {
+          "title": "Futu Holdings Limited (FUTU) Falls as Broad Hong Kong Market Weakness Appears to Weigh on Sentiment",
+          "source": "Quiver Quantitative",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbzBTVmp5R0tFbDRRZnBkVUVXVWhFdG9ieFVKZ3EwSmJUN1ZONHhVM3pRVGVzdkNVVTd0MTQwUVpjc3BvMWhRNDJMR2ZUc2NqYm1lRnRmOU83QmpNLVhCVVkzR1VIY1E4TGprN1FfUmhQVkdnWTAybnZGM0NVRGRFMklpOTBfNFhBSmZOXy04MzNzRmlTdF8xMnpKNGowWGU2UU05eU9YOU03bVlpT1lnUGdQcDljVjgwWVVySXBHb2RPM0VNLUg1UG9nMnNzdF91UVE?oc=5",
+          "published": "Fri, 02 Oct 2026 07:00:00 GMT",
+          "score": -0.6997,
+          "label": "negative",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "falls (-0.80), weigh (-0.50) -> tanh(-1.30/1.5) = -0.70"
+        }
+      ]
+    },
+    {
+      "name": "Korea Exchange (KOSPI)",
+      "code": "KOSPI",
+      "index": -6.1,
+      "label": "Neutral / Mixed",
+      "headlines": 25,
+      "positive": 6,
+      "negative": 8,
+      "neutral": 11,
+      "themes": {
+        "Technology / AI": 13,
+        "Trade / exports": 4,
+        "Currencies / commodities": 2,
+        "Policy / stimulus": 1,
+        "Earnings": 1
+      },
+      "used_fallback_data": false,
+      "scored_headlines": [
+        {
+          "title": "KORU: Why South Korea Stocks Could Stabilize In 2027 (Rating Upgrade) (NYSEARCA:KORU)",
+          "source": "Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQ29EMXJZMS1YMm5neEhVZU5iZnYwSElsLUFNSTRXbEMzMlQ2MXh5UC1LMFo5VnpZOU1UXzUweGhac2d2RFVqTmJSNUkxTks5cEtackdRblB0UU5yTGtZMU1DLUtnTkhwQ3l2eE56bW9wTk1ZZkljcTV1MFJ0eUc3MjRoZ2gxSktieC1EcW9NR3pUSFB6ZjJiZkVRRDc0dlh5elE?oc=5",
+          "published": "Mon, 21 Dec 2026 20:23:41 GMT",
+          "score": 0.6251,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "stabilize (+0.40), upgrade (+0.70) -> tanh(+1.10/1.5) = +0.63"
+        },
+        {
+          "title": "Foreigners remain net sellers of S. Korean assets in June despite stock rally: BOK",
+          "source": "Yonhap News Agency",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80Uk5fdEtVaG15NkY1MGcxTXVmUlQtT3ZTYzBVMzE1X3hZU1JacWgyUUJVTDJ2OHQwTlFZelhrenEycmZqX1ZOQ2loQWVUVjN4dHhBWkVWS2VNdw?oc=5",
+          "published": "Tue, 14 Jul 2026 07:00:00 GMT",
+          "score": 0.5828,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "rally (+1.00) -> tanh(+1.00/1.5) = +0.58"
+        },
+        {
+          "title": "European shares rise and Wall Street looks weaker on US chip curbs",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+          "published": "Tue, 22 Dec 2026 06:11:56 GMT",
+          "score": 0.4355,
+          "label": "positive",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "rise (+0.70) -> tanh(+0.70/1.5) = +0.44"
+        },
+        {
+          "title": "South Korean shares rise on Samsung, AI chip deals; Won strengthens",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRkF6OGlPd2FydGdxdVZYOEt5aFhzZFdTT3c2NThkcXE4WDQ5bkFqdGFLb3BkaTRKcS0wbVA0N0Z3dWx3eDlQd1BFd3U0bFZGUXVIR3VjOU9pQ1BaTy1yQUZsOGtqVHpXUVFlRXJRTVVVd3BKUTJaMTM2M2RZWExBbll5N3JlM1hEb3V0bXlUbGpKR1BOTWtWVEw4dGxSNGJRNGNzdGd1ak9VZkowNm1PQ2NoU1F1eV9WdlVxZ2VxdXEzVkd1M1pQNldCU20yLUJIRzZIcmFITThwd9IB3wFBVV95cUxNZWU2d2tWY1NzeER6ejdEMTZpVEdXaEdRa2tGT2NrSDhGc2dzUEVQcW5VLUplaG40dzBVR2wzN0dJTU40ZWlFUDNJaG9lbFhaVTBzXzFwRFB6VC12UUhuNERiYlM2dFdlMGhvS1FHVVVleGQ1VzFmVUZfS2ZnbUpxQTBPT3VpbGhMVTJmNEEtYkZTcGE0YzJJX3U5MmY0cE1TMWxHMTNiU2M5UTVpTEh3VjFRd3NBMUgzMEx1eXZqX0RLc1VfeEhLaDgxX0ZkSk5yd2luVEpsdmYwLUF6MEx3?oc=5",
+          "published": "Thu, 17 Dec 2026 04:47:26 GMT",
+          "score": 0.4355,
+          "label": "positive",
+          "themes": [
+            "Technology / AI",
+            "Currencies / commodities"
+          ],
+          "method": "lexicon",
+          "rationale": "rise (+0.70) -> tanh(+0.70/1.5) = +0.44"
+        },
+        {
+          "title": "Korean stock market weakens after record highs and steep reversal",
+          "source": "Chosunbiz",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbWFpMFdRQXVaVHp4VjJRemo0dnkyeEhxOWhHRmZkZ2VZNFhWdUk3QWVsbE5mOTNVSU1jUmpzdU1ia21RRmtMTEdycXByS0RleWkyNWFfY1FWRDhfc2lpXzdlVTNxNHVfNVEtVF9rNGYxU3hkOU4zTGxXSkpPaVRDRtIBlAFBVV95cUxNOGt5Nm5QcTFtRGRsbmg1MFlXVzhidjhUUlJScExvM3FVTGVOVWRsbjVjRmhXY3ZIYzdEUFN1UEEtemJRSlRGakhyUHhzdGJ0aVpoQTk3eWQtLVJrWldHNUhMWDRlMDhENTVoSS1HWS1MWWRucXlkOHMzYy1Tblo3RlFjek8yQVZrOVhvNjRTZnRRQlVp?oc=5",
+          "published": "Tue, 22 Dec 2026 04:58:00 GMT",
+          "score": 0.3799,
+          "label": "positive",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "record (+0.60) -> tanh(+0.60/1.5) = +0.38"
+        },
+        {
+          "title": "Foreign Investors Dump Record 230 Trillion Won in KOSPI Stocks This Year as Semiconductor Selling Deepens",
+          "source": "Businesskorea",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5UTGhENTZGWDYwWHozdG9uMmNZTDNYVm9zTEptWmVCM2lfck5Dd3M3YkhHTGZocENrX3V4SUxpZFdsNWpCNUxKV0IxLWxaeDBqanRqN3FXcWpJaGlkaEttTFFQNEN4aWxWS2o2LTlFRk16QXNw?oc=5",
+          "published": "Tue, 22 Dec 2026 03:54:29 GMT",
+          "score": 0.3799,
+          "label": "positive",
+          "themes": [
+            "Technology / AI",
+            "Currencies / commodities"
+          ],
+          "method": "lexicon",
+          "rationale": "record (+0.60) -> tanh(+0.60/1.5) = +0.38"
+        },
+        {
+          "title": "South Korea Readies Market Support Mechanism to Counter Record Equity Outflows",
+          "source": "kaohoon international",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9JVllPelFSVGp1UGxhaWU5ci02TmRYSmpTUEkxREdkeEluZFktdGMtLUtYMFpTNGVnb3RJdEhJZWZFT20xUzh2SGxGbjBwdTNhTjJSbVRPZ2l1TUotZlRQSA?oc=5",
+          "published": "Mon, 23 Nov 2026 08:00:00 GMT",
+          "score": 0.0666,
+          "label": "neutral",
+          "themes": [
+            "Trade / exports"
+          ],
+          "method": "lexicon",
+          "rationale": "record (+0.60), outflows (-0.50) -> tanh(+0.10/1.5) = +0.07"
+        },
+        {
+          "title": "JPMorgan Slashes Korean Stock Target by 42% as AI Trade Stutters",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNUVkZXJuVFNPVzhwdDRlOThFXzRLdUMxNGZrNVgzWHJfdWU1emhMUWRMM29YcEVsT3IwU0liQzdibDJqd1JibWg5LW9uU2JJelp6VWZFY0Y2Um1pUWxRY2h0ZG0yU19FcG5PRlNiR2ZJdV9EZFc4Wl94QU92cGxhd2dJYWpveUZLWkhxZjdxb0ZGeU92dTdxWUJNLVQ3c3l4NlN6TUhrMGJ0RmtPMDVleA?oc=5",
+          "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [
+            "Technology / AI",
+            "Trade / exports"
+          ],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Why Investors Should Consider South Korea ETFs for the Long Term",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSXpaSFR6SWZ2ZVU0ZnVPVkFvNWhhb3NoY01aX0x6VWF3S2dTT252LUF3WGw4Z1ZaaXVzeTVlaWE5TGI4NU5NakUwY2xqU0p0RHhMUVB1QlJFZ19MdVN2RXY1ZTh3R1lqOTg1blY1V2dQeW5faW4yRnlxMS1vYmpFb3pYaGh4RVJsVjhkckhRTWNJV0x3dkFGajZDUmt6bHQxVDV4S2RqNE9lNDV6akdfUDQxSkRwREhvdEVFVw?oc=5",
+          "published": "Fri, 27 Nov 2026 08:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "investingLive Asia-Pacific market news: Korean chip shares slide",
+          "source": "investingLive",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZTFlLVMzYWYtSjA1QzltZDJyZEh6Qk9Kc3FzVncyRzN5VU1tanBMQkJPVjMxYTlqSnhUaVBkQmxObHU3Ul9zamhQZlRlQ3JKbFVoNk9HREJjbl80OGFfNjd1T20xbkVzRXZfN0pQdi1PTFNfWHpRdDAtbVc3enBqQ1ItZ21Lb2pINEZFUUQ3NkFPVkF4N1o4MS1zWQ?oc=5",
+          "published": "Tue, 22 Dec 2026 04:35:06 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Asia shares choppy as South Korea chip push steadies sentiment; Iran truce in focus",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSkdzTjRhWXJHYlExaGNxZUF6cGxORnpJSUVyYkpMMWFSeXI2dk5sZHNBSWI3c1RoR01tZk9QMFNDVHNhcUprUjVtZ1dOeHFTajU5NkxRcnVxUHpMTUFhaU1GSzUtNnhDUHpaRHlHUm42blpPNXF0NlNtbmhoMDRraGN5bTl0WVJZbnZTMWVDUm1rQzA4SVNBYmNkOFY0UnBWR2hpN1NyYUNySF9YQTZ4c1hEY2F0SW00TUE?oc=5",
+          "published": "Mon, 29 Jun 2026 07:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "South Korea Says Market Measures Will Ease Investor Jitters",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNFM3MmtldGFubzdUaHgyalNTc21uMC1PdXJvWm1Hc01jemo2bXN1Sl9YXzM4ZW03TWUxSTQ4WVVRQUkzejhFQ2NWM3FPZnFzMFdrUVRxbTJQeG9mczhUUUVlbm1kdXdtandFTGdYRndvOWk1b3V2dF9IMnR1RFlLLTRJNi1XaEpSY2xUTFEzRVl3MVUwdjJnNllsdFRCd0RFakFTX0k3UzRZenUxeWtv?oc=5",
+          "published": "Mon, 23 Nov 2026 08:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [
+            "Policy / stimulus"
+          ],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Here's why South Korea's KOSPI index is surging nearly 5% today",
+          "source": "Invezz",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNzBQR2RuZzFQY3B1WFExclVFWGlwNHVnTi13bXBVdzZfNnpwWFdGQkVSV3ZLNUxOa0xrMTNTR21sS05sSDNkbXo5VGdnNVNMaXZKVkFEank4eU81dWYzRTc4VnkyNENmRzdCZXRRZkRDVXI4cHRPYXVPTnNwS1dFcnFrVnJWUVdCM1VIMWJTbV9NWmVfS0YycFhGMDRyb3hDcktBM0VaSWhMZw?oc=5",
+          "published": "Mon, 30 Nov 2026 08:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Retail Funds Exit Both South Korean and U.S. Stocks, Rotating into MMFs and Brokerage Notes",
+          "source": "finance.biggo.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1adnpTTVoxN08zUUVqbl9ja1FJbmljeUZSOGZlRnNkUFpZS09zUVFlYTBoUmIzc1c0VHpQZnMtLXlMVHN3OVhDLUFBRTRyU1A0dXBKdnZWZk8xRklQU3RRRHJmNEJCQnlCemRCcnF1ZGhlc1JGcGc?oc=5",
+          "published": "Mon, 12 Oct 2026 07:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Global shares are mixed after US approves chip exports controls on China",
+          "source": "San Francisco Chronicle",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcTR4MHVSd2R5dTZ0T01jQktmSlczeGNha2RxYnVHVG9EdzFMVUR6Y2djdUFIcTdDSE1ZSEFPdWE0SlVFUkJhMlFMTWFieVlhWERjR2o0TWRoXzJXYzl5NEEzYXJZcS13M3FzM1dHOU5NeVlOTEp1Q0FJNHZpb3AzS2hBU2xiQ3NQbGpQS3VyczNnTDZOdS1MZ3lsSFZrRnY5TlRQZlFibWhuaTQ?oc=5",
+          "published": "Tue, 22 Dec 2026 10:14:21 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [
+            "Technology / AI",
+            "Trade / exports"
+          ],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Bloomberg reported on the 19th that the Korean stock market, which has a large proportion of artific..",
+          "source": "매일경제",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5sS3JSc2NQeFJOclV0VU1EOGREdjYxRjF1N2ZOSk1yWmg5SGlla183UVVPTDk2Q2E1WmdRVkZlN0lyd3VJWW9GN21MQzJhNFk?oc=5",
+          "published": "Sun, 19 Jul 2026 07:00:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "KOSPI May Reclaim 5,300-Point Level",
+          "source": "Nasdaq",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1hVWVESVF1Y19CazVpM1EwY0JpQ09INnBuZEFhV1RRUnp1TVhRMExvN1pHbEhObTdyWWFnWjltWG9LMUxGeE42cnNaQXNZR2pWYUI4dHlvTHRyMlVMOVg5dEtXTHFXOXdHc1ljc1djblktTUh6?oc=5",
+          "published": "Mon, 21 Dec 2026 23:03:00 GMT",
+          "score": 0.0,
+          "label": "neutral",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "no lexicon terms matched -> neutral 0.00"
+        },
+        {
+          "title": "Samsung and SK Hynix Drag KOSPI Down 6%, and Foreign Investors Are Running",
+          "source": "BeInCrypto",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDM0s2Xzl0ZVlJNy11R0R0LUp0M09MbVEwREVxck1xSFFtV212Z19Qc0xJdks4M3A4UmdJWWNuNnBfbXo1dWhKTWx4YUhSREJUcF9tUTdjc19GcTFmM25FN2x1VFJWb0IwRjhTdg?oc=5",
+          "published": "Sat, 19 Dec 2026 18:20:49 GMT",
+          "score": -0.2605,
+          "label": "negative",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "down (-0.40) -> tanh(-0.40/1.5) = -0.26"
+        },
+        {
+          "title": "Kospi tanks to 10-month low on China chip fears; Investors hunt for bottom",
+          "source": "KED Global",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1JS2ZaT093cmRuRmoyd05pUHQyVk1KNEZzeUFfQTdOMExUaXVDamgySEdTNnJsNmRRbGJsRE9icjhWNlhlY0Q0UDJqYWtlWUFNSTk5QmpzYXQ5elVwalVNc3JUaGNMQ08yRnZ0b05jZWV5YzVYLXZCVmJn?oc=5",
+          "published": "Fri, 20 Nov 2026 08:00:00 GMT",
+          "score": -0.4355,
+          "label": "negative",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "fears (-0.70) -> tanh(-0.70/1.5) = -0.44"
+        },
+        {
+          "title": "Asian shares mostly fall after US approves chip exports controls on China",
+          "source": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZVlBd2dPOFhqWXZGVWtla3JZOHlhbDdxVlphdzYzWEZWZVc2YjFYOWxuVUhXbXRGSnliajNYR0R3R2kyLW81Y0RhWEdpbjBWalY3M1IzZ25UeHBrTF8wTDllRUxDYWdpaVJDNHpyVkVWamZiWk9GLWg1eS1QbndFczNjUUQ0UnNVSUZvT0JIZ25hTHhDbVp2cFF1MA?oc=5",
+          "published": "Tue, 22 Dec 2026 07:26:00 GMT",
+          "score": -0.4879,
+          "label": "negative",
+          "themes": [
+            "Technology / AI",
+            "Trade / exports"
+          ],
+          "method": "lexicon",
+          "rationale": "fall (-0.80) -> tanh(-0.80/1.5) = -0.49"
+        },
+        {
+          "title": "Seoul stocks fall as foreign profit-taking, Samsung earnings caution weigh on investor sentiment",
+          "source": "The Korea Times",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPMEJESWlQelFZd0pXd2tFVm5GR0FtSmVoZzYtQkphVkFwLW94bnlBWjNjNWxqaThma1FrWDVkUlExM2xWX1g1OVctTElOQndmc1JmcGZ4d3pLekdjMFNaUHhxS0N1dG41YzY4eGhhNG9GUnFjS1NiZWdlbEVqY3hUdDhVWjRlQjdJNmFVb3hNZmdZYjB4WGltR1JxazdERXU1NEdEaTFjbFl2WFp1TkRBTEtKa1FfWjVTMmdpd1g0MFBXMjVESEFoMkRtOWhaUDZzaTduZGpBb0PSAd4BQVVfeXFMUGRjUlJiWlFNVTBYazZpSW1iWTRSSll6UHNlYmtjRmVUZ3hHc1V6WWFCQUpPV0tYVTVSNVJ6OHJ4V2ZQaUk5UjA5SGlkSHdIV2NEOERvYjVtbEx0LU9VQ3ZJVFpQZ2JBWW0teU4tUVF3d3JFQWk1bVZkVjc2UUpKaGxPazlyVTFwRW50cWRWTnk1eUhMWXJqSXJjV2xnUU9YaE5PWEJzYmxBdmt0THktZmJHMWhoclRJNnIzZW1haF9md191THRSY2FNUXlQNnI2c1VsYWs4VHNTenRSTEtR?oc=5",
+          "published": "Wed, 07 Oct 2026 07:00:00 GMT",
+          "score": -0.4879,
+          "label": "negative",
+          "themes": [
+            "Technology / AI",
+            "Earnings"
+          ],
+          "method": "lexicon",
+          "rationale": "fall (-0.80), profit (+0.50), weigh (-0.50) -> tanh(-0.80/1.5) = -0.49"
+        },
+        {
+          "title": "South Korea's Kospi reverses course to plunge after flirting with bull market territory",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE83UW9JT0ZNdkNKRzYxTXFsTFMyanU1UGtvTHBjVUpyYXFqM0J6ZzAtRWtoangtcDlvTGo3Zm14dlVtXzd0OFBRdmRVSENQV0k5a2JROW82azB3elBFbnZHVlVOZEtoS3ZwUUhyMWU1RWtEY09Uc1HSAXtBVV95cUxNbFJxVUMxNXZlWDhuZDdjUHR0b2dFYTNUc3BURms0RmZON1FJNkRqYmx4WHk0OGZMT2VtUXVKeFNpdDFrQ3B0Y2FwUkdaTHVyeTVFd2d4a0F0NnlRaGVKMVB1QVN0VTN3aFQ0VnFuU2g1b0ltMDVJY1p5dFE?oc=5",
+          "published": "Thu, 03 Dec 2026 08:00:00 GMT",
+          "score": -0.5828,
+          "label": "negative",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "plunge (-1.00) -> tanh(-1.00/1.5) = -0.58"
+        },
+        {
+          "title": "[2026 Stock Market Yearbook] June: South Korea | From a plunge below 7,400 to a first-ever 9,000… June ultimately ends flat",
+          "source": "www.theconnectmoney.com",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14OVdRTGQ5Y0N2QmJGVDZSck5EUTlEN3pwYTNfRmdwc2hkR1NHWEVrTVpqeW1ndGJKRXY5SFcwQWQ1SmR5THlVdnlkd3pYTXlNdU1ZdEJ2c3Q1WDJ2TG1Mdg?oc=5",
+          "published": "Mon, 21 Dec 2026 23:16:00 GMT",
+          "score": -0.5828,
+          "label": "negative",
+          "themes": [],
+          "method": "lexicon",
+          "rationale": "plunge (-1.00) -> tanh(-1.00/1.5) = -0.58"
+        },
+        {
+          "title": "Asian stock markets tumble as AI bubble fears mount",
+          "source": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOaWg2VjJNckwyMnpNTjV6cnBRckpmX2hndGxyM29qMnU0aml6bUNicGJPNXJKdzludzVfYVNhSHpJR0xhZjJMeHFDM3d4MldqQUJPbE9ha3VFbjMyLXFEeS1VSkFxejNJN2czNFlnMF9uNGdnb2lPUUdoTmZZeUFrbHFfNjVsZzc5QUVSR3hST2VYaDB1S2dYd0ktRWNoSHNmQUHSAacBQVVfeXFMUHlLZVl5SzNCcWd0RjktYlZwT2pDLXNDZmg1dzNKQ2k4VFZaa08xWjhQcEFubzhxYnpsZWxQU3ZIaGZSZlFzOGlrY3RRNUlLczVZRk8xN05VdkduMFRaVy03ME5zMWFtT0JSSWRqTzZ0cjVtUVBwYzJ5LWZhM0FiOFlSSlJHS1ZhcmZqeGlFdi1CLTBLeVpVSFNJVElhSnQxQmU4WS1hSWM?oc=5",
+          "published": "Mon, 23 Nov 2026 08:00:00 GMT",
+          "score": -0.7882,
+          "label": "negative",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "tumble (-0.90), fears (-0.70) -> tanh(-1.60/1.5) = -0.79"
+        },
+        {
+          "title": "South Korean stocks plunge, triggering circuit breakers; leading memory chip makers suffer heavy losses! What are the driving factors?",
+          "source": "Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdWVOWW9SZW9ZMDA1dFVJc3lOYjJnWXAxdVNvbm9IQmZLNXFzdGFuNHVGcWp3R1E1Y1dCS0lVRXRzbzdtWjF5Qk1HVTEwRTNhYXkzNV9WWFg4NDg0TDlXZldqalo4YWNTd2szelgtZm1GMUk2d2ZDclg0cEI2SmtnTlBSYVk1SmpXNW16UUk2OEgwMzhzdTVkTE9VQlJJVWN4ZHpPTjgxVXpEb3ZYLXRWT2JueS1Kckk?oc=5",
+          "published": "Tue, 18 Aug 2026 07:00:00 GMT",
+          "score": -0.8122,
+          "label": "negative",
+          "themes": [
+            "Technology / AI"
+          ],
+          "method": "lexicon",
+          "rationale": "plunge (-1.00), losses (-0.70) -> tanh(-1.70/1.5) = -0.81"
+        }
+      ]
+    }
+  ]
+}
